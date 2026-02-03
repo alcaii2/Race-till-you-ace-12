@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blue Racing Website</title>
+<style>
+body {
+  background: #0a1a33;
+  color: white;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+h1 {
+  color: #4da6ff;
+  margin-top: 10px;
+}
+
+.track {
+  width: 100%;
+  height: 220px;
+  position: relative;
+  border-top: 4px dashed #4da6ff;
+  border-bottom: 4px dashed #4da6ff;
+  margin-top: 50px;
+  background: #001a33;
+}
+
+.racer {
+  position: absolute;
+  width: 120px;
+  left: 0px;
+  border: 3px solid #4da6ff;
+  border-radius: 10px;
+}
+
+#r1 { top: 20px; }
+#r2 { top: 80px; }
+#r3 { top: 140px; }
+
+button {
+  padding: 12px 30px;
+  font-size: 18px;
+  background: #1e90ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #66b3ff;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏁 BLUE PHOTO RACING GAME</h1>
+<button onclick="startRace()">START RACE</button>
+
+<div class="track">
+  <img id="r1" class="racer" src="racer1.jpg">
+  <img id="r2" class="racer" src="racer2.jpg">
+  <img id="r3" class="racer" src="racer3.jpg">
+</div>
+
+<script>
+function startRace() {
+  let racers = [
+    document.getElementById("r1"),
+    document.getElementById("r2"),
+    document.getElementById("r3")
+  ];
+
+  racers.forEach(r => r.style.left = "0px");
+
+  let race = setInterval(() => {
+    racers.forEach((r, i) => {
+      let x = parseInt(r.style.left);
+      x += Math.random() * 20; 
+      r.style.left = x + "px";
+
+      if (x > window.innerWidth - 150) {
+        alert("RACER " + (i+1) + " WINS!");
+        clearInterval(race);
+      }
+    });
+  }, 100);
+}
+</script>
+
+</body>
+</html>
